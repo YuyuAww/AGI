@@ -154,8 +154,6 @@ internal object AgentModelClient {
                 deviceSensitiveActionTools = config.deviceSensitiveActionTools,
                 skillGitHubDiscovery = true,
                 skillGitHubInstall = true,
-                memoryTools = memoryContext.enabled,
-                memoryWritable = roleplayContext == null,
                 knowledgeGraphRead = knowledgeGraphRead,
                 knowledgeGraphSuggest = knowledgeGraphSuggest,
                 capabilities = capabilities,

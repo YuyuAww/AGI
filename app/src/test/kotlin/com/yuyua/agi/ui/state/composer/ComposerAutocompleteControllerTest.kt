@@ -82,7 +82,7 @@ class ComposerAutocompleteControllerTest {
     }
 
     @Test
-    fun slashExcludesMcpAndAtOrdersFilesConversationsMcpMindWithProjectAffinity() = runBlocking {
+    fun slashExcludesMcpAndAtOrdersFilesConversationsMcpWithProjectAffinity() = runBlocking {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         val githubServer = McpServerSetting(
             id = "srv-gh",
@@ -161,11 +161,11 @@ class ComposerAutocompleteControllerTest {
         assertEquals(3, builtinIds.size)
         assertFalse(builtinIds.any { it in setOf("cmd:mcp", "cmd:new", "cmd:think", "cmd:model", "cmd:export") })
 
-        // 2. `@` 严格排序：工作区文件 (0) -> 近期会话 (1) -> MCP (2) -> 记忆与简报 (3)，无设备锚点。
+        // 2. `@` 严格排序：工作区文件 (0) -> 近期会话 (1) -> MCP (2)，无设备锚点。
         controller.onEditorSnapshotChanged(ComposerEditorSnapshot("@", 1, 1))
         delay(20)
         assertEquals(
-            listOf("workspace_files", "conversations", "mcp_references", "mind_vault"),
+            listOf("workspace_files", "conversations", "mcp_references"),
             controller.state.value.popup.groups.map { it.id },
         )
 

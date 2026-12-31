@@ -38,7 +38,6 @@
     <string name="project_graph_granted">Granted</string>
     <string name="project_graph_ungranted">Access disabled</string>
     <string name="project_graph_valid_until">Valid until %1$s</string>
-    <string name="project_graph_source_label">Source %1$s · %2$s</string>
     <string name="project_graph_evidence_line">Evidence %1$s · %2$s · %3$s</string>
     <string name="project_graph_kind_label">Node type</string>
     <string name="project_graph_label_input">Node name</string>

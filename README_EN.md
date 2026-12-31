@@ -61,7 +61,7 @@ Bring your own API key (**BYOK**). Runs on **Android 14+** devices across phone 
 
 - Reads notifications, calendar events, live location, SMS verification codes, calls, clipboard, audio recordings, and health data on demand, with OCR and visual search across local photos and chat images.
 - Queries **Xiaobu Memory** and **ColorOS DMP** on ColorOS, exposing flash-saved Xiaohongshu, Douyin, and Bilibili post or video summaries alongside bills, flight and train itineraries, deliveries, notes, and saved places.
-- Maintains three transparent, editable local Markdown files (`FOCUS.md`, `MEMORY.md`, and `RAPPORT.md`), automatically reviewing recent notifications, schedule changes, and device memory in the background to surface timely reminders.
+- Maintains structured preference memory (personal defaults and project overrides with versioned corrections, source references, expiry, and scoped forgetting). Optional per-project knowledge graphs expose task dependencies, role ownership, artifact impact, and evidence locators; proposed relations are written only after user confirmation.
 
 ### System Entry, Native APIs & GUI Agent
 

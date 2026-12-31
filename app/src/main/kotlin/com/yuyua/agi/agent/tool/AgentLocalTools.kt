@@ -70,10 +70,6 @@ internal class AgentLocalTools(
         Prefs.isEnabled(Prefs.Keys.AGENT_DEVICE_SENSITIVE_ACTION_TOOLS)
     },
     private val supportsImageInput: () -> Boolean = { true },
-    private val memoryToolsEnabled: () -> Boolean = {
-        runBlocking { com.yuyua.agi.data.datastore.SettingsDataStore.settings().memoryEnabled }
-    },
-    private val memoryWritable: Boolean = true,
     private val screenshotExcludedPackages: () -> Set<String> = { emptySet() },
     private val screenObservationProvider: (
         (AgentScreenObservationContract.Options) -> RootShellDeviceController.Observation

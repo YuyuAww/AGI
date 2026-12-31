@@ -22,10 +22,18 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.ResourcesMode
+import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
+@SQLiteMode(SQLiteMode.Mode.LEGACY)
+@ResourcesMode(ResourcesMode.Mode.BINARY)
 class AgentConsolidatedToolsTest {
     @Test
     fun specsCoverSeventyFourLegacyToolsWithZeroOverlap() {
@@ -94,7 +102,6 @@ class AgentConsolidatedToolsTest {
             deviceSensitiveActionTools = true,
             skillGitHubDiscovery = true,
             skillGitHubInstall = true,
-            memoryTools = true,
             capabilities = AgentToolCapabilities(
                 rootAvailable = true,
                 lsposedAvailable = true,
@@ -375,11 +382,10 @@ class AgentConsolidatedToolsTest {
             deviceSensitiveActionTools = true,
             skillGitHubDiscovery = true,
             skillGitHubInstall = true,
-            memoryTools = true,
             capabilities = AgentToolCapabilities(rootAvailable = true, lsposedAvailable = true),
         )
         val names = full.toolNames()
-        assertEquals(61, names.size)
+        assertEquals(55, names.size)
         assertTrue("show_image" in names)
         assertTrue(
             setOf(
@@ -388,7 +394,6 @@ class AgentConsolidatedToolsTest {
                 "calendar", "alarm", "note",
                 "personal_search", "personal_activity", "read_credentials",
                 "read_personal_item", "summarize_bills",
-                "mind_read", "mind_update", "mind_write_brief", "mind_forget",
             ).all { it in names },
         )
         assertTrue(AgentConsolidatedTools.legacyToolNames.none { it in names })

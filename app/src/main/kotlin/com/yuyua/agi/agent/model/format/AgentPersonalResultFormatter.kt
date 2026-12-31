@@ -9,7 +9,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * 个人数据检索、记忆与三卷心智书房工具摘要。
+ * 个人数据检索与记忆工具摘要。
  * 面向用户展示自然流畅的结论与可展开变更预览，折叠行不暴露私密正文，不堆砌底层字节数或行数等机器指标。
  */
 internal object AgentPersonalResultFormatter {

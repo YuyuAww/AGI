@@ -291,7 +291,6 @@ class GrokResponsesRequestTest {
         deviceSensitiveActionTools = true,
         skillGitHubDiscovery = true,
         skillGitHubInstall = true,
-        memoryTools = true,
         capabilities = AgentToolCapabilities(rootAvailable = true, lsposedAvailable = true),
     )
 

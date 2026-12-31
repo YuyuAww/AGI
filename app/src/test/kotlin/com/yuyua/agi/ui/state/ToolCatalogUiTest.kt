@@ -24,10 +24,18 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.ResourcesMode
+import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
+@SQLiteMode(SQLiteMode.Mode.LEGACY)
+@ResourcesMode(ResourcesMode.Mode.BINARY)
 class ToolCatalogUiTest {
     @Test
     fun everyRuntimeToolAndDisplayedCardHasASpecificIcon() {
@@ -38,7 +46,6 @@ class ToolCatalogUiTest {
             deviceSensitiveActionTools = true,
             skillGitHubDiscovery = true,
             skillGitHubInstall = true,
-            memoryTools = true,
             capabilities = AgentToolCapabilities(rootAvailable = true, lsposedAvailable = true),
         )
         val runtimeNames = (0 until tools.length()).map {

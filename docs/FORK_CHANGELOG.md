@@ -30,6 +30,20 @@
 
 （以下按时间倒序追加）
 
+## [未发版] 清理记忆工具尾部、Mind 残余断言、死 UI 与未引用字符串
+
+- 类型：chore
+- 动机：按顺序在清理前快照（合并提交 `4a400d53`）进入 `main` 后，清理退役 `memory_get`/`memory_write` 半删链路、Mind 删除遗留断言、无引用 UI 与字符串，以及回退的提示词身份链接。
+- 改动：
+  - 移除 `AgentToolCatalog` 的空 `if (memoryTools)` 与 `memoryTools`/`memoryWritable` 参数及 `AgentModelClient`、`AgentToolRequirementsTest` 等全部传参调用；移除 `AgentLocalTools` 未消费的 `memoryToolsEnabled`/`memoryWritable` 构造参数及 `AgentRuntimeRunExecutor`、`McpExternalSession` 的传参。
+  - 从 `AgentToolRequirements`、`SubagentToolGuard`、`AgentPromptBuilder.PHONE_CONTEXT_READ_TOOL_NAMES` 去掉 `memory_get`/`memory_write`；删除设置工具页里两个不可执行的 `memory_get`/`memory_write` 卡片项；去掉 `personal_search` 工具描述中指向不存在工具 `memory_get` 的提示。
+  - `AgentMemoryRepository` 全局单例去掉无生产调用方的 `read`/`mutate`/`replaceAllIfRevision`/`enabledFlow` 包装（保留备份用的 `snapshot`/`replaceAll` 与开关 `isEnabled`/`setEnabled`；底层 `AgentMemoryStore` 与 schema 模板仍供角色剧情记忆复用）。
+  - 删除 `AgentComposerDirectives.KIND_MIND_VAULT`、两条 Mind 残留注释；`ComposerAutocompleteControllerTest` 去掉 `mind_vault` 分组旧断言；`AgentConsolidatedToolsTest` 去掉 `mind_*` 工具名断言并按实测更新目录数为 55；`McpServerToolPolicyTest` 显式列出 `knowledge_graph_query`/`knowledge_graph_propose` 不外暴露并验证 `tierOf == null`。
+  - `AgentLocalToolsPermissionTest` 两个期待旧错误码的用例合并为 `retiredRealMemoryToolsAreRejectedAsUnknown`（验证返回 `UNKNOWN_TOOL`）；给 `AgentLocalToolsPermissionTest`、`AgentConsolidatedToolsTest`、`McpServerToolPolicyTest`、`ToolCatalogUiTest` 加 Robolectric legacy/Conscrypt OFF 注解，使目标用例在 musl ARM64 与 CI x86_64 均可执行。
+  - `AgentPromptBuilder` `<identity>` 链接改回项目仓库 `https://github.com/YuyuAww/AGI`（去掉上游作者/链接回退）；删除 `AgentStatusCard.kt`、`FeatureCard.kt`、`PermissionHealthCard.kt`、`ToolChip.kt`、`FakeAgentUiStates.kt` 五个零引用文件与两个空目录；清理 348 个无 `R.string`/`@string` 引用的字符串 key（三语文件同步）；README 三卷文档宣传改为结构化偏好记忆与项目图谱说明。过期 `AGI/HANDOFF.md`、`DECOMPOSER_REPORT.md` 移至本地被忽略的 `.tmp/cleanup-archive/`，不入库。
+- 验证：12 个定点测试套件（`AgentToolCatalogTest`、`AgentToolRequirementsTest`、`AgentPromptBuilderTest`、`ComposerAutocompleteControllerTest`、`GraphServiceTest`、`MemoryParserTest`、`SubagentTest` 护栏方法、`AgentLocalToolsPermissionTest`、`McpServerToolPolicyTest`、`ToolCatalogUiTest`、`AgentConsolidatedToolsTest`、`GrokResponsesRequestTest`）共 109 个测试 **0 failures / 0 errors**；`:app:assembleDebug :app:assembleRelease` BUILD SUCCESSFUL（Debug 33 MB、Release R8 9.4 MB）。`git diff --check` 无空白错误。
+- 已知限制：`lintDebug` 未执行——离线缺 `lint-gradle:32.5.3`，在线下载时本机 Java TLS 握手被 `dl.google.com` 远端中断（Python 同 URL HEAD 200）。未在真机安装 UI 复测；未跑全量 Robolectric/Room 迁移执行集（本机 sqlite4java 无 linux-aarch64 原生库）。
+
 ## [未发版] 按指南补齐记忆系统缺口
 
 - 类型：feat

@@ -44,7 +44,6 @@ internal object SubagentToolGuard {
     )
 
     private val ROOT_EXCLUSIVE_TOOLS: Set<String> = buildSet {
-        add("memory_write")
         add("knowledge_graph_propose")
         addAll(CharacterMemoryTools.NAMES.filter { it.endsWith("_write") })
         add("skills_install_from_github")

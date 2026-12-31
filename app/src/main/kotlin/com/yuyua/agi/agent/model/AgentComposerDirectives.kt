@@ -139,7 +139,6 @@ object AgentComposerDirectivesCodec {
     const val MAX_MCP_TOOL_NAME_CHARS = 128
     const val MAX_WIRE_JSON_CHARS = 48_000
 
-    private const val KIND_MIND_VAULT = "mind_vault"
     private const val KIND_CONVERSATION_SUMMARY = "conversation_summary"
     private const val KIND_MCP_HINT = "mcp_hint"
 

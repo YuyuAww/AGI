@@ -100,8 +100,6 @@
     <string name="imagegen_qwen_watermark_title">加入 Qwen-Image 浮水印</string>
     <string name="imagegen_action_test">試畫測試</string>
     <string name="imagegen_action_testing">試畫中…</string>
-    <string name="imagegen_action_save_config">儲存設定</string>
-    <string name="imagegen_action_saving">儲存中…</string>
     <string name="imagegen_section_local_images">本機圖片</string>
     <string name="imagegen_open_gallery">已生成圖片</string>
     <string name="imagegen_gallery_summary_empty">暫無本機圖片</string>
@@ -145,8 +143,6 @@
     </plurals>
     <string name="imagegen_disabled_footer">開啟後，可在對話中讓 AGI 生成與編輯圖片。</string>
     <string name="imagegen_generated_image_desc">AI 生成的圖片</string>
-    <string name="imagegen_gallery_delete_image_desc">刪除圖片</string>
-    <string name="imagegen_gallery_no_prompt">未記錄提示詞</string>
 
     <!-- Chat message card -->
     <string name="imagegen_card_completed">圖片生成完成</string>

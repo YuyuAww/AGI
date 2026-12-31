@@ -108,7 +108,7 @@ class AgentToolRequirementsTest {
         val nonColorOsCatalog = AgentToolCatalog.build(
             terminalTools = true, browserTools = true, deviceDirectTools = true,
             deviceSensitiveReadTools = true, deviceSensitiveActionTools = true,
-            skillGitHubDiscovery = true, skillGitHubInstall = true, memoryTools = true,
+            skillGitHubDiscovery = true, skillGitHubInstall = true,
             capabilities = AgentToolCapabilities(rootAvailable = true, colorOs = false),
         )
         val matchEnum = nonColorOsCatalog.properties("personal_search")
@@ -124,7 +124,7 @@ class AgentToolRequirementsTest {
     private fun catalog(root: Boolean) = AgentToolCatalog.build(
         terminalTools = true, browserTools = true, deviceDirectTools = true,
         deviceSensitiveReadTools = true, deviceSensitiveActionTools = true,
-        skillGitHubDiscovery = true, skillGitHubInstall = true, memoryTools = true,
+        skillGitHubDiscovery = true, skillGitHubInstall = true,
         knowledgeGraphRead = true, knowledgeGraphSuggest = true,
         capabilities = AgentToolCapabilities(rootAvailable = root),
     )

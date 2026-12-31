@@ -20,10 +20,18 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.ResourcesMode
+import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
+@SQLiteMode(SQLiteMode.Mode.LEGACY)
+@ResourcesMode(ResourcesMode.Mode.BINARY)
 class AgentLocalToolsPermissionTest {
     @Test
     fun cancellationDuringObservationDoesNotPublishOrReturnALateSnapshot() {
@@ -188,31 +196,12 @@ class AgentLocalToolsPermissionTest {
     }
 
     @Test
-    fun memoryPermissionIsRecheckedImmediatelyBeforeExecution() {
-        val enabled = AtomicBoolean(true)
-        val tools = tools(memoryEnabled = enabled::get)
-        enabled.set(false)
-
-        val result = tools.execute(
-            AgentModelClient.ToolCall(
-                id = "call-memory",
-                name = "memory_get",
-                argumentsJson = "{}",
-            ),
-        )
-
-        assertEquals("MEMORY_DISABLED", JSONObject(result.content).getString("code"))
-        tools.close()
-    }
-
-    @Test
-    fun roleplayCannotWriteRealMemoryEvenWithAStaleToolDeclaration() {
-        val tools = tools(memoryEnabled = { true }, memoryWritable = false)
-        try {
-            val result = tools.execute(AgentModelClient.ToolCall("write", "memory_write", "{}"))
-            assertEquals("REAL_MEMORY_READ_ONLY", JSONObject(result.content).getString("code"))
-        } finally {
-            tools.close()
+    fun retiredRealMemoryToolsAreRejectedAsUnknown() {
+        tools().use { local ->
+            listOf("memory_get", "memory_write").forEach { name ->
+                val result = local.execute(AgentModelClient.ToolCall(name, name, "{}"))
+                assertEquals("UNKNOWN_TOOL", JSONObject(result.content).getString("code"))
+            }
         }
     }
 
@@ -542,8 +531,6 @@ class AgentLocalToolsPermissionTest {
     private fun tools(
         terminalEnabled: () -> Boolean = { false },
         browserEnabled: () -> Boolean = { false },
-        memoryEnabled: () -> Boolean = { false },
-        memoryWritable: Boolean = true,
         rootAvailable: () -> Boolean = { false },
         sensitiveReadEnabled: () -> Boolean = { false },
         screenObservationProvider: (
@@ -560,8 +547,6 @@ class AgentLocalToolsPermissionTest {
             browserRunId = "test-run",
             terminalToolsEnabled = terminalEnabled,
             browserToolsEnabled = browserEnabled,
-            memoryToolsEnabled = memoryEnabled,
-            memoryWritable = memoryWritable,
             rootAvailable = rootAvailable,
             deviceSensitiveReadToolsEnabled = sensitiveReadEnabled,
             screenObservationProvider = screenObservationProvider,

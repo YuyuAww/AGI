@@ -158,7 +158,6 @@ class AgentPromptBuilderTest {
         assertTrue(core.contains("模糊指代"))
         assertTrue(core.contains("personal_search 的 notification_history"))
         assertTrue(core.contains("active_notifications"))
-        assertTrue(core.contains("memory_get"))
         assertTrue(core.contains("情绪、疲劳或近况倾诉"))
         assertTrue(core.contains("规划、决策、复盘或个性化建议"))
         assertTrue(core.contains("不要看一两个结果就停止"))

@@ -10,18 +10,25 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.ResourcesMode
+import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
+@SQLiteMode(SQLiteMode.Mode.LEGACY)
+@ResourcesMode(ResourcesMode.Mode.BINARY)
 class McpServerToolPolicyTest {
     /** 新增本地工具时必须显式决定是否对外：要么归入分级，要么登记在这里的不对外清单。 */
     @Test
     fun everyLocalToolIsClassifiedOrExplicitlyExcluded() {
         val excluded = setOf(
             "app_functions",
-            "memory_get", "memory_write", "character_memory_get", "character_memory_write",
-            "mind_read", "mind_update", "mind_write_brief", "mind_forget",
+            "character_memory_get", "character_memory_write", "knowledge_graph_query", "knowledge_graph_propose",
             "skills_list", "skills_read", "skills_read_resource", "skills_list_curated",
             "skills_inspect_github", "skills_install_from_github", "generate_image", "show_image",
         )

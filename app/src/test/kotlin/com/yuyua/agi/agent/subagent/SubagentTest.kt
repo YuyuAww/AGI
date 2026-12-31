@@ -70,7 +70,6 @@ class SubagentTest {
             assertEquals("SUBAGENT_DEPTH_EXCEEDED", legacyReject.code)
 
             for (exclusiveTool in listOf(
-                "memory_write",
                 "knowledge_graph_propose",
                 "skills_install_from_github",
                 "terminal_daemon",

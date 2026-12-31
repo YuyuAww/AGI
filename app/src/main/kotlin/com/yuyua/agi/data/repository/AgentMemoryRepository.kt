@@ -8,7 +8,6 @@ import com.yuyua.agi.data.datastore.SettingsDataStore
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
-import kotlinx.coroutines.flow.Flow
 
 internal data class AgentMemorySnapshot(
     val content: String,
@@ -340,31 +339,10 @@ internal object AgentMemoryRepository {
         return store.snapshot()
     }
 
-    fun read(
-        query: String? = null,
-        startLine: Int = 1,
-        maxChars: Int = AgentMemoryStore.DEFAULT_READ_CHARS,
-    ): AgentMemoryReadResult {
-        ensureInitialized()
-        return store.read(query, startLine, maxChars)
-    }
-
-    fun mutate(mutation: AgentMemoryMutation): AgentMemoryWriteResult {
-        ensureInitialized()
-        return store.mutate(mutation)
-    }
-
     fun replaceAll(content: String): AgentMemorySnapshot {
         ensureInitialized()
         return store.replaceAll(content)
     }
-
-    fun replaceAllIfRevision(content: String, expectedRevision: String): AgentMemoryWriteResult {
-        ensureInitialized()
-        return store.replaceAllIfRevision(content, expectedRevision)
-    }
-
-    fun enabledFlow(): Flow<Boolean> = SettingsDataStore.memoryEnabledFlow()
 
     suspend fun isEnabled(): Boolean = SettingsDataStore.settings().memoryEnabled
 

@@ -15,8 +15,6 @@ internal object AgentToolCatalog {
         deviceSensitiveActionTools: Boolean = false,
         skillGitHubDiscovery: Boolean = false,
         skillGitHubInstall: Boolean = false,
-        memoryTools: Boolean = false,
-        memoryWritable: Boolean = true,
         knowledgeGraphRead: Boolean = false,
         knowledgeGraphSuggest: Boolean = false,
         capabilities: AgentToolCapabilities = AgentToolCapabilities(rootAvailable = true),
@@ -47,8 +45,6 @@ internal object AgentToolCatalog {
                 githubDiscovery = skillGitHubDiscovery,
                 githubInstall = skillGitHubInstall,
             )
-            if (memoryTools) {
-            }
             if (knowledgeGraphRead || knowledgeGraphSuggest) {
                 AgentKnowledgeGraphToolCatalog.appendTo(tools, knowledgeGraphRead, knowledgeGraphSuggest)
             }

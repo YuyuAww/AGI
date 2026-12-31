@@ -273,10 +273,6 @@ internal class AgentRuntimeRunExecutor(
                         currentPermissions().deviceSensitiveActionTools
                 },
                 supportsImageInput = { request.config.supportsImageInput },
-                memoryToolsEnabled = {
-                    runBlocking { AgentMemoryRepository.isEnabled() }
-                },
-                memoryWritable = roleplayContext == null,
                 screenshotExcludedPackages = {
                     entrySurfaceGuard?.consumeScreenshotExcludedPackages().orEmpty()
                 },

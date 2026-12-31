@@ -38,7 +38,6 @@
     <string name="project_graph_granted">已授權</string>
     <string name="project_graph_ungranted">已停用存取</string>
     <string name="project_graph_valid_until">有效至 %1$s</string>
-    <string name="project_graph_source_label">來源 %1$s · %2$s</string>
     <string name="project_graph_evidence_line">依據 %1$s · %2$s · %3$s</string>
     <string name="project_graph_kind_label">節點類型</string>
     <string name="project_graph_label_input">節點名稱</string>

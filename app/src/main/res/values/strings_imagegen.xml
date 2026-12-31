@@ -100,8 +100,6 @@
     <string name="imagegen_qwen_watermark_title">Add Qwen-Image watermark</string>
     <string name="imagegen_action_test">Test generation</string>
     <string name="imagegen_action_testing">Generating…</string>
-    <string name="imagegen_action_save_config">Save settings</string>
-    <string name="imagegen_action_saving">Saving…</string>
     <string name="imagegen_section_local_images">Local images</string>
     <string name="imagegen_open_gallery">Generated images</string>
     <string name="imagegen_gallery_summary_empty">No local images yet</string>
@@ -149,8 +147,6 @@
     </plurals>
     <string name="imagegen_disabled_footer">When enabled, AGI can generate and edit images right in chat.</string>
     <string name="imagegen_generated_image_desc">AI-generated image</string>
-    <string name="imagegen_gallery_delete_image_desc">Delete image</string>
-    <string name="imagegen_gallery_no_prompt">No prompt recorded</string>
 
     <!-- Chat message card -->
     <string name="imagegen_card_completed">Image generation completed</string>
