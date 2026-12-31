@@ -1,4 +1,4 @@
-# Eta
+# AGI
 
 [简体中文](README.md) | **English**
 
@@ -8,17 +8,17 @@
 ![ColorOS & HyperOS](https://img.shields.io/badge/ROM%20Integrations-ColorOS%20%26%20HyperOS-1677FF)
 [![GPL-3.0 License](https://img.shields.io/github/license/Mangi-11/Eta?color=1677FF)](LICENSE)
 
-<a href="https://trendshift.io/repositories/116433"><img src="https://trendshift.io/api/badge/trendshift/repositories/116433/daily?language=Kotlin" alt="Eta · Trendshift Kotlin Daily" width="250" height="55"></a>
+<a href="https://trendshift.io/repositories/116433"><img src="https://trendshift.io/api/badge/trendshift/repositories/116433/daily?language=Kotlin" alt="AGI · Trendshift Kotlin Daily" width="250" height="55"></a>
 
 **An AI assistant for the LLM era, and an Android-native harness.**
 
-Built-in OEM assistants hold system entry points and on-device memory stores, but tie you to vendor models that lag behind frontier releases and hit commercial and app-ecosystem walls at every turn; third-party mobile agents and containerized desktop agents can access standard permissions like calendars, yet stay confined to an app sandbox cut off from Android internals. Written in Kotlin as an **Android-native harness** with its own `Agent Runtime` and `Agent Loop`, **Eta** calls Android system services, `AppFunctions`, and built-in app interfaces (alarms, notes, calendar) directly, wakes from the power button over any screen for Q&A or task execution, and drives cross-app workflows through its **GUI Agent** on the main screen or silently on a **background virtual display**.
+Built-in OEM assistants hold system entry points and on-device memory stores, but tie you to vendor models that lag behind frontier releases and hit commercial and app-ecosystem walls at every turn; third-party mobile agents and containerized desktop agents can access standard permissions like calendars, yet stay confined to an app sandbox cut off from Android internals. Written in Kotlin as an **Android-native harness** with its own `Agent Runtime` and `Agent Loop`, **AGI** calls Android system services, `AppFunctions`, and built-in app interfaces (alarms, notes, calendar) directly, wakes from the power button over any screen for Q&A or task execution, and drives cross-app workflows through its **GUI Agent** on the main screen or silently on a **background virtual display**.
 
-Beyond task execution, a phone is naturally an **always-with-you Personal Agent**. Notifications, texts, photos, and schedules already live on your device, and Eta opens this personal context alongside local long-term memory to the model you choose. On **ColorOS and HyperOS**, dedicated system-level integrations can remap the power button to Eta or Gemini, unlock Google Circle to Search, and access ColorOS **Xiaobu Memory** and **DMP** (the system data service that aggregates cross-app bills, flight and train itineraries, and parcel or food deliveries) alongside your flash-saved notes.
+Beyond task execution, a phone is naturally an **always-with-you Personal Agent**. Notifications, texts, photos, and schedules already live on your device, and AGI opens this personal context alongside local long-term memory to the model you choose. On **ColorOS and HyperOS**, dedicated system-level integrations can remap the power button to AGI or Gemini, unlock Google Circle to Search, and access ColorOS **Xiaobu Memory** and **DMP** (the system data service that aggregates cross-app bills, flight and train itineraries, and parcel or food deliveries) alongside your flash-saved notes.
 
 Bring your own API key (**BYOK**). Runs on **Android 14+** devices across phone brands without root; Root and LSPosed unlock deeper personal context and system-level enhancements on demand.
 
-[Download APK](https://github.com/Mangi-11/Eta/releases) · [Screenshots](#screenshots) · [Features](#features) · [Permissions](#permissions--device-support) · [Getting Started](#getting-started) · [Why I Built Eta](docs/WHY_ETA_EN.md)
+[Download APK](https://github.com/Mangi-11/Eta/releases) · [Screenshots](#screenshots) · [Features](#features) · [Permissions](#permissions--device-support) · [Getting Started](#getting-started) · [Why I Built AGI](docs/WHY_AGI_EN.md)
 
 ## Screenshots
 
@@ -68,7 +68,7 @@ Bring your own API key (**BYOK**). Runs on **Android 14+** devices across phone 
 - Wakes over any app from the power button as Android's default digital assistant to answer questions about the screen or kick off on-device and cross-app tasks (evolved from an early Xposed takeover of Breeno and Super XiaoAI), with Android 16+ `Live Updates` (Fluid Cloud / Super Island) and multi-engine ASR / TTS.
 - Calls Android APIs and built-in app interfaces first for calendars, alarms, system notes, device toggles, and app freezing, and discovers or invokes third-party app APIs through Android 16+ `AppFunctions`.
 - Pairs accessibility trees with lossless screenshots in a **GUI Agent** that automates cross-app workflows on the main screen, or runs silently by default on a **trusted background virtual display** under Root or LSPosed with an edge-docked live preview and one-tap handoff for checkout or confirmation.
-- Optional LSPosed hooks on ColorOS and HyperOS remap long-pressing the power button to Eta or Gemini (preventing the ROM from resetting your default assistant), add accessibility keep-alive protection, and unlock Google Circle to Search.
+- Optional LSPosed hooks on ColorOS and HyperOS remap long-pressing the power button to AGI or Gemini (preventing the ROM from resetting your default assistant), add accessibility keep-alive protection, and unlock Google Circle to Search.
 
 ### Agent Runtime & Mobile Terminal
 
@@ -92,14 +92,14 @@ Each tier builds on the one above it:
 | :--- | :--- | :--- |
 | **Standard Devices (No Root)** | Android 14+ (ARM64), any brand, standard OS permissions | Chat & all model providers, Proactive AI & Memory, Skills, bidirectional MCP, Subagents, scheduled tasks, browser, image generation, SillyTavern character cards, terminal & PRoot Linux, calendar / notifications / location / app usage, main-screen GUI Agent, and native digital assistant wake. |
 | **Rooted Devices** | Root access granted (Magisk / KernelSU) | Trusted background virtual display, root shell & `su -mm` Linux chroot, system toggles & app freezing, built-in app actions (alarms, system notes, and `AppFunctions` root fallback), deeper on-device data (SMS & OTPs, call logs, photo OCR & visual search, health, and chat images), ColorOS DMP aggregated search, and unencrypted Xiaobu Memory snapshots. |
-| **LSPosed + Compatible ROMs** | LSPosed module enabled with target scopes on ColorOS / HyperOS | Background virtual display enhancement, accessibility keep-alive protection, ColorOS / HyperOS power-button remapping to Eta or Gemini (with default-assistant lock), Google Circle to Search (gesture bar long press or two-finger press), and in-process access to encrypted Xiaobu Memory databases. |
+| **LSPosed + Compatible ROMs** | LSPosed module enabled with target scopes on ColorOS / HyperOS | Background virtual display enhancement, accessibility keep-alive protection, ColorOS / HyperOS power-button remapping to AGI or Gemini (with default-assistant lock), Google Circle to Search (gesture bar long press or two-finger press), and in-process access to encrypted Xiaobu Memory databases. |
 
 ## Getting Started
 
 1. Download and install the APK from [Releases](https://github.com/Mangi-11/Eta/releases), then open **Model providers** to configure and add a model.
-2. Grant the permissions you need in **Permissions** or system settings, and enable autostart and lock Eta in Recents.
+2. Grant the permissions you need in **Permissions** or system settings, and enable autostart and lock AGI in Recents.
 3. *(Optional)* Open **Linux tool environment** to install Alpine or Debian and optional toolchains.
-4. *(Optional, for Root / LSPosed devices)* Grant Root access to Eta, activate the Eta module in LSPosed Manager, select the required scopes, and reboot your phone.
+4. *(Optional, for Root / LSPosed devices)* Grant Root access to AGI, activate the AGI module in LSPosed Manager, select the required scopes, and reboot your phone.
 
 > **Privacy note**: Task context, images, and tool outputs are sent to the model provider you configure. Conversations, memory volumes, and tool logs stay in private local app storage on your device, with Markdown export and full database backup and restore.
 
@@ -107,13 +107,13 @@ Each tier builds on the one above it:
 
 *(Documents below are in Chinese unless noted otherwise.)*
 
-- [Why I Built Eta](docs/WHY_ETA_EN.md): Project motivation, mobile AI ecosystem boundaries, and the Agentic OS vision *(English)*
+- [Why I Built AGI](docs/WHY_AGI_EN.md): Project motivation, mobile AI ecosystem boundaries, and the Agentic OS vision *(English)*
 - [Native Terminal Components](docs/TERMINAL_NATIVE.md): Building bundled PTY and PRoot native binaries
 - [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md): Third-party libraries, fonts, icons, and open-source licenses
 
 ## Sponsor
 
-Ongoing development and maintenance carry high token costs. If you find Eta useful, feel free to leave a tip.
+Ongoing development and maintenance carry high token costs. If you find AGI useful, feel free to leave a tip.
 
 <img src="docs/Screenshots/donate_wechat.png" alt="WeChat Reward QR Code" width="240">
 
@@ -123,14 +123,14 @@ Ongoing development and maintenance carry high token costs. If you find Eta usef
   <a href="https://www.star-history.com/#Mangi-11/Eta&amp;Date">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Mangi-11/Eta&amp;type=Date&amp;theme=dark">
-      <img src="https://api.star-history.com/svg?repos=Mangi-11/Eta&amp;type=Date" alt="Eta Star History" width="800">
+      <img src="https://api.star-history.com/svg?repos=Mangi-11/Eta&amp;type=Date" alt="AGI Star History" width="800">
     </picture>
   </a>
 </p>
 
 ## Credits & Acknowledgements
 
-- [Pi Coding Agent](https://github.com/earendil-works/pi): primary reference for Eta's Agent Runtime, including the agent loop, tool calling, steering, and transcript state management.
+- [Pi Coding Agent](https://github.com/earendil-works/pi): primary reference for AGI's Agent Runtime, including the agent loop, tool calling, steering, and transcript state management.
 - [OmniBot](https://github.com/omnimind-ai/OmniBot): early reference for the GUI Agent.
 - [libxposed API](https://github.com/libxposed/api): modern Xposed hooking API.
 - [Miuix](https://github.com/compose-miuix-ui/miuix): Compose UI component library.

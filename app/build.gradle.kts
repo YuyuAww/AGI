@@ -31,10 +31,10 @@ fun signingOption(name: String): String? =
     providers.environmentVariable(name).orNull?.takeIf { it.isNotBlank() }
         ?: localProperties.getProperty(name)?.takeIf { it.isNotBlank() }
 
-val releaseStoreFile = signingOption("ETA_RELEASE_STORE_FILE")
-val releaseStorePassword = signingOption("ETA_RELEASE_STORE_PASSWORD")
-val releaseKeyAlias = signingOption("ETA_RELEASE_KEY_ALIAS")
-val releaseKeyPassword = signingOption("ETA_RELEASE_KEY_PASSWORD")
+val releaseStoreFile = signingOption("AGI_RELEASE_STORE_FILE")
+val releaseStorePassword = signingOption("AGI_RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = signingOption("AGI_RELEASE_KEY_ALIAS")
+val releaseKeyPassword = signingOption("AGI_RELEASE_KEY_PASSWORD")
 val hasReleaseSigning = listOf(
     releaseStoreFile,
     releaseStorePassword,
@@ -49,14 +49,14 @@ java {
 }
 
 // CI 对非发版构建传入提交号，按 SemVer 构建元数据追加为 +<sha>，不影响版本先后；本地与发版构建不传
-val buildMetadata = providers.gradleProperty("eta.buildMetadata").orNull?.takeIf { it.isNotBlank() }
+val buildMetadata = providers.gradleProperty("agi.buildMetadata").orNull?.takeIf { it.isNotBlank() }
 require(buildMetadata == null || buildMetadata.matches(Regex("[0-9A-Za-z.-]+"))) {
-    "eta.buildMetadata 只能包含字母、数字、点和连字符"
+    "agi.buildMetadata 只能包含字母、数字、点和连字符"
 }
 val buildMetadataSuffix = buildMetadata?.let { "+$it" }.orEmpty()
 
 android {
-    namespace = "io.github.mangi.eta"
+    namespace = "com.yuyua.agi"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -65,7 +65,7 @@ android {
     ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
-        applicationId = "io.github.mangi.eta"
+        applicationId = "com.yuyua.agi"
         minSdk = 34
         targetSdk = 37
         // 版本号维护在根目录 version.properties，单独提交版本号更新不触发 main 分支 CI 构建。
@@ -135,7 +135,7 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
-            keepDebugSymbols += setOf("**/libproot_exec.so", "**/libproot_loader.so", "**/libeta_pty.so")
+            keepDebugSymbols += setOf("**/libproot_exec.so", "**/libproot_loader.so", "**/libagi_pty.so")
         }
         resources {
             // 合并 Xposed 模块声明，避免 release 裁剪后模块入口失效
@@ -182,7 +182,7 @@ androidComponents {
     onVariants { variant ->
         // 文件名只取 versionName：构建类型标记与 CI 构建元数据都由 versionNameSuffix 带出
         variant.outputs.forEach { output ->
-            output.outputFileName.set(output.versionName.map { "Eta-v$it.apk" })
+            output.outputFileName.set(output.versionName.map { "AGI-v$it.apk" })
         }
     }
 }
@@ -241,4 +241,5 @@ dependencies {
     testImplementation(libs.json)
     testImplementation(libs.room.testing)
     testImplementation(libs.robolectric)
+    testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
 }

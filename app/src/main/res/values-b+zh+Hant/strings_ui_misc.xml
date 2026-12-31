@@ -7,7 +7,7 @@
   <string name="catalog_i18n_search_providers">搜尋供應商</string>
   <string name="catalog_i18n_status_section">目錄狀態</string>
   <string name="catalog_i18n_community_title">models.dev 社群目錄</string>
-  <string name="catalog_i18n_community_privacy">讀取目錄不會上傳 Eta 的 API Key</string>
+  <string name="catalog_i18n_community_privacy">讀取目錄不會上傳 AGI 的 API Key</string>
   <string name="catalog_i18n_candidate_title">模型為社群候選條目</string>
   <string name="catalog_i18n_candidate_summary">能否呼叫以供應商帳號權限與實際介面為準</string>
   <string name="catalog_i18n_loading_local">正在讀取本機目錄</string>
@@ -272,7 +272,7 @@
   <string name="ui_misc_perm_dnd_title">勿擾模式</string>
   <string name="ui_misc_perm_dnd_summary">切換靜音、震動與響鈴模式</string>
   <string name="ui_misc_saving">儲存中…</string>
-  <string name="ui_misc_image_saved_gallery">已儲存到相簿 Pictures/Eta</string>
+  <string name="ui_misc_image_saved_gallery">已儲存到相簿 Pictures/AGI</string>
   <string name="ui_misc_save_failed_retry">儲存失敗，請重試</string>
   <string name="ui_misc_share">分享</string>
   <string name="ui_misc_share_failed">分享失敗</string>
